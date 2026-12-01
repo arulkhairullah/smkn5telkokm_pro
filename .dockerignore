@@ -1,0 +1,14 @@
+.git
+.gitignore
+.env
+node_modules
+vendor
+public/lms
+core
+public/error_log
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests
+*.md

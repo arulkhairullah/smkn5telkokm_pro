@@ -1,0 +1,91 @@
+name: smkn5app
+
+# DEFAULT: mandiri untuk lokal/dev (punya db sendiri + publish port 8081).
+# Folder source di-bind agar perubahan langsung terbaca (tanpa rebuild).
+# VPS yang sudah punya MariaDB+nginx LMS: pakai docker-compose.lms.yml
+#   docker compose -f docker-compose.lms.yml up -d --build
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: smkn5app-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootsecret}
+      MYSQL_DATABASE: ${DB_DATABASE:-smkn5app}
+      MYSQL_USER: ${DB_USERNAME:-smkn5app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-smkn5secret}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  app:
+    build:
+      context: .
+      target: base
+    image: smkn5app-app:latest
+    container_name: smkn5app-app
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      TRUSTED_PROXIES: "*"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Hot reload: source dibaca langsung dari host (PHP 7.4 tanpa opcache).
+      - ./app:/var/www/app
+      - ./resources:/var/www/resources
+      - ./config:/var/www/config
+      - ./routes:/var/www/routes
+      - ./database:/var/www/database
+      # Upload tetap di named volume, tidak tertimpa bind project.
+      - storage_data:/var/www/storage
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: .
+      target: web
+    image: smkn5app-web:latest
+    container_name: smkn5app-web
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "${DOCKER_WEB_PORT:-8081}:80"
+    volumes:
+      # Hot reload aset statis (CSS/JS/gambar) tanpa rebuild image.
+      - ./public:/var/www/public
+      - storage_data:/var/www/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  db_data:
+    name: smkn5app_db_data
+  storage_data:
+    name: smkn5app_storage_data

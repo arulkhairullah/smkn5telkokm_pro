@@ -1,0 +1,40 @@
+### Laravel ###
+/vendor
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Laravel 4 specific
+bootstrap/compiled.php
+app/storage/
+
+# Laravel 5 & Lumen specific
+public/storage
+public/hot
+storage/*.key
+.env.*.php
+.env.php
+.env
+.env.docker
+.DS_Store
+Homestead.yaml
+Homestead.json
+/.vagrant
+.phpunit.result.cache
+
+# Storage: struktur folder disimpan, isinya tidak di-commit
+/storage/app/public/*
+!/storage/app/public/.gitignore
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+/public/error_log
+
+# End of https://www.gitignore.io/api/laravel

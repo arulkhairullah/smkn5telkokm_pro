@@ -1,0 +1,75 @@
+name: smkn5app
+
+# Untuk VPS yang SUDAH punya MariaDB + nginx reverse proxy dari stack Seminar.
+# TIDAK membuat container db/nginx. Menumpang network eksternal Seminar:
+#   seminar_mariadb-network dan seminar_proxy-network.
+#
+# Prasyarat:
+#   - Stack Seminar aktif: docker ps harus menampilkan mariadb + nginx
+#   - Database & user smkn5app sudah dibuat di MariaDB Seminar
+#   - Vhost nginx Seminar mem-proxy domain ke smkn5app-web:80
+#
+# Jalankan:
+#   docker compose -f docker-compose.lms.yml up -d --build
+
+services:
+  app:
+    build:
+      context: .
+      target: base
+    image: smkn5app-app:latest
+    container_name: smkn5app-app
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      TRUSTED_PROXIES: "*"
+    volumes:
+      - storage_data:/var/www/storage
+    networks:
+      - proxy-network
+      - mariadb-network
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: .
+      target: web
+    image: smkn5app-web:latest
+    container_name: smkn5app-web
+    restart: unless-stopped
+    depends_on:
+      - app
+    expose:
+      - "80"
+    volumes:
+      - storage_data:/var/www/storage
+    networks:
+      - proxy-network
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  storage_data:
+    name: smkn5app_storage_data
+
+networks:
+  proxy-network:
+    external: true
+    name: ${PROXY_NETWORK:-seminar_proxy-network}
+  mariadb-network:
+    external: true
+    name: ${MARIADB_NETWORK:-seminar_mariadb-network}

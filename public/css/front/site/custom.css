@@ -1,0 +1,214 @@
+/* ----------------------------------------------------------------
+	Custom CSS
+
+	Add all your Custom Styled CSS here for New Styles or
+	Overwriting Default Theme Styles for Better Handling Updates
+-----------------------------------------------------------------*/
+@media (max-width: 991.98px) {
+	#company-name {
+		display: block;
+		height: 100px;
+		float: none !important;
+		margin: 0 auto 0 !important;
+		max-width: none;
+		text-align: center;
+		border: 0 !important;
+		padding: 0 !important;
+    }
+
+    #footer.dark {
+        background: linear-gradient(0deg, #ffffff 0%,#020031 100%) !important;
+        color: #DDD;
+    }
+}
+
+#company-name {
+    float: left;
+    overflow: hidden;
+    font-family: "Open Sans", sans-serif;
+    font-weight: bold;
+    line-height: 22px;
+	color: #555;
+}
+
+#company-name div.title-name {
+    display: block;
+    line-height: 22px;
+    padding: 27px 0px;
+    color: #444;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#header.sticky-header:not(.static-sticky) #company-name div.title-name {
+    line-height: 22px;
+    padding: 8px 0px;
+    text-transform: none;
+    border-top: 0;
+    letter-spacing:0;
+}
+
+#header.sticky-header:not(.static-sticky) #company-name div.title-name div.school-name{
+    font-size: 14px;
+}
+
+#header.sticky-header:not(.static-sticky) #company-name div.title-name span.town-name{
+    font-size: 12px;
+}
+
+#company-name div.school-name {
+    font-size: 17px;
+}
+
+#company-name span.town-name {
+    font-size: 15px;
+}
+
+#company-name ul{
+	margin: 0;
+}
+
+#logo {
+	margin-right: 10px;
+}
+
+#logo img {
+    padding: 5px;
+}
+
+#footer.dark {
+    background: linear-gradient(50deg, #020031 35%,#ffffff 100%);
+    color: #DDD;
+}
+
+#footer .footer-widgets-wrap {
+    position: relative;
+    padding: 24px 0 50px 0;
+}
+
+#visi-misi ol{
+    margin-left: 20px;
+}
+
+#profile-organization h3{
+    font-family: sans-serif !important;
+}
+
+body:not(.top-search-open) #company-name {
+	opacity: 1;
+	-webkit-transition: height .4s ease, margin .4s ease, opacity .2s .2s ease;
+	-o-transition: height .4s ease, margin .4s ease, opacity .2s .2s ease;
+	transition: height .4s ease, margin .4s ease, opacity .2s .2s ease;
+}
+
+body.top-search-open #company-name { opacity: 0; }
+
+#top-search form input{
+    font-size: 20px !important;
+}
+
+.list-group-item.active {
+    background-color: #57B3DF !important;
+    border-color: #57B3DF !important;
+}
+
+.team-member {
+    position: relative;
+    width: 100%;
+}
+
+.team-member .team-image {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.team-image, .team-image img {
+    display: block;
+    width: 100%;
+}
+
+.team-image > a, .team-image img {
+    display: block;
+    width: 100%;
+}
+
+.team-image span {
+    display: block;
+    position: absolute;
+    background-color: #57B3DF;
+    color: #FFF;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+    top: auto;
+    bottom: 30px;
+    left: 0;
+    padding: 0 10px;
+    line-height: 22px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.team-member .team-desc {
+    position: relative;
+    text-align: left;
+}
+
+.team-desc h4 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: bold;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px dotted #DDD;
+}
+
+ol.upper-alpha {
+    list-style-type: upper-alpha;
+}
+
+.ordered-number ol, .ordered-number ul, .ordered-number ul li {
+    margin-left: 20px !important;
+}
+
+.badge-template {
+    color: #fff;
+    background-color: #57B3DF;
+}
+
+.badge-tja {
+    color: #fff;
+    background-color: #e77817;
+}
+
+.badge-rpl {
+    color: #fff;
+    background-color: #8FD400;
+}
+
+.badge-mm {
+    color: #fff;
+    background-color: #f1e004;
+}
+
+.yellow-bg{
+    background-color: #f1e004 !important;
+}
+
+.green-bg{
+    background-color: #8fd400 !important;
+}
+
+.orange-bg{
+    background-color: #e77817 !important;
+}
+
+.bg-tja{
+    background-color: #e77817 !important;
+}
+
+.bg-rpl{
+    background-color: #8FD400 !important;
+}
+
+.bg-mm{
+    background-color: #f1e004 !important;
+}
